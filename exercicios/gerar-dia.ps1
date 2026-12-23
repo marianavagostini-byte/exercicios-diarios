@@ -10,8 +10,13 @@ if (Test-Path $pasta) {
 }
 
 mkdir $pasta -Force | Out-Null
-New-Item "$pasta\exercicios.py" -ItemType File | Out-Null
-New-Item "$pasta\test_exercicios.py" -ItemType File | Out-Null
-"# Exercicios de $dia/$mes/$ano`n`nTema: `n" | Out-File "$pasta\README.md" -Encoding utf8
 
-Write-Host "Criado: $pasta"
+1..10 | ForEach-Object {
+    $n = "{0:D2}" -f $_
+    "# Exercicio $n`n" | Out-File "$pasta\ex$n.py" -Encoding utf8
+}
+
+New-Item "$pasta\test_exercicios.py" -ItemType File | Out-Null
+"# Exercicios de $dia/$mes/$ano`n`nTema: `n`n## Commits do dia`n" | Out-File "$pasta\README.md" -Encoding utf8
+
+Write-Host "Criado: $pasta com ex01.py ate ex10.py"
